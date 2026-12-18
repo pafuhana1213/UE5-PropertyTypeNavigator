@@ -1,0 +1,155 @@
+﻿# PropertyTypeNavigator English translation.
+# Copyright 2026 pafuhana1213. All Rights Reserved.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: PropertyTypeNavigator\n"
+"POT-Creation-Date: 2026-12-17 09:27\n"
+"PO-Revision-Date: 2026-12-17 09:27\n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Key:	PropertyTypeNavigatorProjectSettings
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings [Class DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings [Class DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorProjectSettings"
+msgid "Property Type Navigator"
+msgstr "Property Type Navigator"
+
+#. Key:	PropertyTypeNavigatorProjectSettings
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings [Class ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings [Class ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorProjectSettings"
+msgid "Settings of Property Type Navigator that are shared by everyone working on this project."
+msgstr "Settings of Property Type Navigator that are shared by everyone working on this project."
+
+#. Key:	PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages [ArrayProperty DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages [ArrayProperty DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages"
+msgid "Packages Whose Defaults-Only Children Are Hidden"
+msgstr "Packages Whose Defaults-Only Children Are Hidden"
+
+#. Key:	PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages [ArrayProperty ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages [ArrayProperty ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorProjectSettings:HideDefaultsOnlyChildrenPackages"
+msgid "Inside rows that have the inline button, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."
+msgstr "Inside rows that have the inline button, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."
+
+#. Key:	PropertyTypeNavigatorSettings
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings [Class DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings [Class DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorSettings"
+msgid "Property Type Navigator"
+msgstr "Property Type Navigator"
+
+#. Key:	PropertyTypeNavigatorSettings
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings [Class ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings [Class ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorSettings"
+msgid "Buttons and menu entries that jump to the type of a property value. These settings apply only to you."
+msgstr "Buttons and menu entries that jump to the type of a property value. These settings apply only to you."
+
+#. Key:	PropertyTypeNavigatorSettings:bAutoWidenRightColumn
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bAutoWidenRightColumn [BoolProperty DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bAutoWidenRightColumn [BoolProperty DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorSettings:bAutoWidenRightColumn"
+msgid "Auto Widen Right Column"
+msgstr "Auto Widen Right Column"
+
+#. Key:	PropertyTypeNavigatorSettings:bAutoWidenRightColumn
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bAutoWidenRightColumn [BoolProperty ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bAutoWidenRightColumn [BoolProperty ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorSettings:bAutoWidenRightColumn"
+msgid "Widen the right column when a row navigation button becomes visible. Already widened views retain their width until reopened."
+msgstr "Widen the right column when a row navigation button becomes visible. Already widened views retain their width until reopened."
+
+#. Key:	PropertyTypeNavigatorSettings:bIncludeClassReferences
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bIncludeClassReferences [BoolProperty DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bIncludeClassReferences [BoolProperty DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorSettings:bIncludeClassReferences"
+msgid "Include Class References"
+msgstr "Include Class References"
+
+#. Key:	PropertyTypeNavigatorSettings:bIncludeClassReferences
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bIncludeClassReferences [BoolProperty ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bIncludeClassReferences [BoolProperty ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorSettings:bIncludeClassReferences"
+msgid "Include TSubclassOf and TSoftClassPtr properties in navigation."
+msgstr "Include TSubclassOf and TSoftClassPtr properties in navigation."
+
+#. Key:	PropertyTypeNavigatorSettings:bShowContextMenu
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowContextMenu [BoolProperty DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowContextMenu [BoolProperty DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorSettings:bShowContextMenu"
+msgid "Show Context Menu"
+msgstr "Show Context Menu"
+
+#. Key:	PropertyTypeNavigatorSettings:bShowContextMenu
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowContextMenu [BoolProperty ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowContextMenu [BoolProperty ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorSettings:bShowContextMenu"
+msgid "Add Go to Definition to supported property row context menus."
+msgstr "Add Go to Definition to supported property row context menus."
+
+#. Key:	PropertyTypeNavigatorSettings:bShowInlineButton
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowInlineButton [BoolProperty DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowInlineButton [BoolProperty DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorSettings:bShowInlineButton"
+msgid "Show Inline Button"
+msgstr "Show Inline Button"
+
+#. Key:	PropertyTypeNavigatorSettings:bShowInlineButton
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowInlineButton [BoolProperty ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowInlineButton [BoolProperty ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorSettings:bShowInlineButton"
+msgid "Show the navigation button beside the value of an instanced object. When disabled, use the standard row and its right-side button."
+msgstr "Show the navigation button beside the value of an instanced object. When disabled, use the standard row and its right-side button."
+
+#. Key:	PropertyTypeNavigatorSettings:bShowRowButton
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowRowButton [BoolProperty DisplayName meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowRowButton [BoolProperty DisplayName meta-data]
+msgctxt "UObjectDisplayNames,PropertyTypeNavigatorSettings:bShowRowButton"
+msgid "Show Row Button"
+msgstr "Show Row Button"
+
+#. Key:	PropertyTypeNavigatorSettings:bShowRowButton
+#. SourceLocation:	/Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowRowButton [BoolProperty ToolTip meta-data]
+#: /Script/PropertyTypeNavigator.PropertyTypeNavigatorSettings:bShowRowButton [BoolProperty ToolTip meta-data]
+msgctxt "UObjectToolTips,PropertyTypeNavigatorSettings:bShowRowButton"
+msgid "Show the navigation button at the right edge of supported property rows."
+msgstr "Show the navigation button at the right edge of supported property rows."
+
+#. Key:	AssetTargetTooltip
+#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNNavigation.cpp(35)
+#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNNavigation.cpp(35)
+msgctxt "PropertyTypeNavigator,AssetTargetTooltip"
+msgid "{0}\nSelect the asset in the Content Browser"
+msgstr "{0}\nSelect the asset in the Content Browser"
+
+#. Key:	SourceTargetTooltip
+#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNNavigation.cpp(41)
+#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNNavigation.cpp(41)
+msgctxt "PropertyTypeNavigator,SourceTargetTooltip"
+msgid "{0}\nOpen the source in the external editor"
+msgstr "{0}\nOpen the source in the external editor"
+
+#. Key:	ButtonLabel
+#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowExtension.cpp(67)
+#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowExtension.cpp(67)
+msgctxt "PropertyTypeNavigator,ButtonLabel"
+msgid "Go to Type Definition"
+msgstr "Go to Type Definition"
+
+#. Key:	JumpToTypeDefinitionMenuLabel
+#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowMenu.cpp(33)
+#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowMenu.cpp(33)
+msgctxt "PropertyTypeNavigator,JumpToTypeDefinitionMenuLabel"
+msgid "Go to Definition of {0}"
+msgstr "Go to Definition of {0}"
+

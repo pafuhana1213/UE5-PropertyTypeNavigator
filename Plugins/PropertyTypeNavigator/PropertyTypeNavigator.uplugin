@@ -1,0 +1,32 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Property Type Navigator",
+	"Description": "Jump from a Details panel row to the definition of the type it holds: Blueprints in the Content Browser, C++ in your IDE. Supports instanced objects, FInstancedStruct and class references.",
+	"Category": "Editor",
+	"CreatedBy": "pafuhana1213",
+	"CreatedByURL": "https://github.com/pafuhana1213",
+	"DocsURL": "https://github.com/pafuhana1213/PropertyTypeNavigator",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/pafuhana1213/PropertyTypeNavigator/issues",
+	"CanContainContent": false,
+	"Installed": false,
+	"EnabledByDefault": true,
+	"Modules": [
+		{
+			"Name": "PropertyTypeNavigator",
+			"Type": "Editor",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64"
+			]
+		}
+	],
+	"LocalizationTargets": [
+		{
+			"Name": "PropertyTypeNavigator",
+			"LoadingPolicy": "Editor"
+		}
+	]
+}
