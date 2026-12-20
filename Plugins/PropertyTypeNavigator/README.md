@@ -6,8 +6,16 @@ Jump from a row in the Unreal Editor Details panel to the definition of the type
 
 When a project relies on instanced objects and `FInstancedStruct`, the Details panel shows *which* type is set but gives you no quick way to open it. This plugin adds a small button to those rows.
 
+![Details panel with the jump buttons outlined](Docs/Images/en/details.png)
+
+*The outlined buttons are the ones this plugin adds. The outlines are only for this picture.*
+
 - The type is a **Blueprint** or a user-defined struct: the asset is selected in the Content Browser.
 - The type is **C++**: the source opens in your IDE.
+
+For example, the button of `Main Action` above selects its Blueprint:
+
+![Blueprint selected in the Content Browser](Docs/Images/en/content-browser.png)
 
 ## Supported properties
 
@@ -18,6 +26,8 @@ When a project relies on instanced objects and `FInstancedStruct`, the Details p
 | `TSubclassOf<T>` / `TSoftClassPtr<T>` | Right end of the row |
 
 When there is something to jump to, the right-click menu of the row also has a **Go to Definition of ...** entry.
+
+![Right-click menu of a class reference row](Docs/Images/en/context-menu.png)
 
 The button is hidden when the value is None, or when several objects are selected and their types differ. Unloaded Blueprints are never loaded just to show a button. C++ types get a button only when their source can be opened from the editor.
 
@@ -35,6 +45,8 @@ The button is hidden when the value is None, or when several objects are selecte
 
 **Editor Preferences > Plugins > Property Type Navigator** (per user)
 
+![Editor Preferences](Docs/Images/en/editor-preferences.png)
+
 | Setting | Default | Description |
 |---|---|---|
 | Show Inline Button | On | Button next to the class picker. When off, instanced object rows go back to the standard layout and use the row button instead. |
@@ -45,9 +57,17 @@ The button is hidden when the value is None, or when several objects are selecte
 
 **Project Settings > Plugins > Property Type Navigator** (shared, saved to `DefaultEditor.ini`)
 
+![Project Settings](Docs/Images/en/project-settings.png)
+
 | Setting | Default | Description |
 |---|---|---|
 | Packages Whose Defaults-Only Children Are Hidden | Empty | Inside rows that have the inline button, hide the `EditDefaultsOnly` children declared by classes in these packages, for example `/Script/MyModule`. |
+
+In this example, `Designer Note` is an `EditDefaultsOnly` property of a class in `/Script/PTNSample`:
+
+| Package not listed | Package listed |
+|---|---|
+| ![Designer Note is shown](Docs/Images/en/defaults-only-shown.png) | ![Designer Note is hidden](Docs/Images/en/defaults-only-hidden.png) |
 
 Notes on the project setting:
 

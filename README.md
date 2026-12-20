@@ -4,6 +4,10 @@
 
 An Unreal Editor plugin that lets you jump from a row in the Details panel to the definition of the type it holds: Blueprints in the Content Browser, C++ in your IDE. It supports instanced objects, `FInstancedStruct` / `TInstancedStruct<T>`, and class references.
 
+![Details panel with the jump buttons outlined](Plugins/PropertyTypeNavigator/Docs/Images/en/details.png)
+
+*The outlined buttons are the ones this plugin adds. The outlines are only for this picture.*
+
 This repository contains the plugin and a small sample project to try it.
 
 | Folder | Contents |
@@ -24,13 +28,37 @@ This repository contains the plugin and a small sample project to try it.
 2. Open **Content/PTNSample/DA_PTNSample**.
 3. Use the small button on each row, or right-click a row and choose **Go to Definition of ...**.
 
-| Category | What to try |
-|---|---|
-| 1 Instanced Objects | `Main Action` holds a Blueprint action: the button selects `BP_SampleAction_Custom` in the Content Browser. The entries of `Actions` are C++ classes: the button opens the source in your IDE. `Declared As Object` shows a property declared as `UObject`. |
-| 2 Instanced Structs | `Any Struct` holds a user-defined struct asset. `Effect` and `Effects` hold C++ structs. |
-| 3 Class References | `Action Class` and `Actor Class` refer to Blueprint classes. |
+### 1 Instanced Objects
+
+![Instanced object rows, with the button next to the class picker](Plugins/PropertyTypeNavigator/Docs/Images/en/instanced-objects.png)
+
+- `Main Action` holds a Blueprint action: the button selects `BP_SampleAction_Custom` in the Content Browser.
+- The entries of `Actions` are C++ classes: the button opens the source in your IDE.
+- `Declared as Object` shows a property declared as `UObject`.
+
+After pressing the button of `Main Action`:
+
+![BP_SampleAction_Custom selected in the Content Browser](Plugins/PropertyTypeNavigator/Docs/Images/en/content-browser.png)
+
+### 2 Instanced Structs
+
+![Instanced struct rows, with the button at the right end](Plugins/PropertyTypeNavigator/Docs/Images/en/instanced-structs.png)
+
+`Any Struct` holds a user-defined struct asset. `Effect` and `Effects` hold C++ structs.
+
+### 3 Class References
+
+![Class reference rows, with the button at the right end](Plugins/PropertyTypeNavigator/Docs/Images/en/class-references.png)
+
+`Action Class` and `Actor Class` refer to Blueprint classes.
+
+### Hiding EditDefaultsOnly properties
 
 The sample classes have a **Designer Note** property marked `EditDefaultsOnly`. `Config/DefaultEditor.ini` tells the plugin to hide it inside instanced object rows. Remove that line, or change **Project Settings > Plugins > Property Type Navigator**, to see the difference.
+
+| Hidden (as in this sample) | Shown (the line removed) |
+|---|---|
+| ![Main Action without Designer Note](Plugins/PropertyTypeNavigator/Docs/Images/en/defaults-only-hidden.png) | ![Main Action with Designer Note](Plugins/PropertyTypeNavigator/Docs/Images/en/defaults-only-shown.png) |
 
 ## Recreating the sample assets
 

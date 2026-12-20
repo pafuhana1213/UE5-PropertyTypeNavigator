@@ -6,8 +6,16 @@ Unreal Editor の Details パネルの行から、そこに入っている型の
 
 Instanced Object や `FInstancedStruct` を多用すると、「どの型が入っているか」は Details で分かっても、その型を開くには Content Browser や IDE で探すことになります。このプラグインは、そうした行に小さなボタンを足します。
 
+![ジャンプのボタンを枠で示した Details パネル](Docs/Images/ja/details.png)
+
+*枠で囲んだものが、このプラグインが足すボタンです（枠は説明用で、実際には出ません）。*
+
 - 型が **Blueprint** かユーザー定義構造体: Content Browser でアセットを選択します
 - 型が **C++**: IDE でソースを開きます
+
+たとえば、上の `Main Action` のボタンを押すと、その Blueprint が選ばれます。
+
+![Content Browser で Blueprint が選ばれた状態](Docs/Images/ja/content-browser.png)
 
 ## 対象のプロパティ
 
@@ -18,6 +26,8 @@ Instanced Object や `FInstancedStruct` を多用すると、「どの型が入�
 | `TSubclassOf<T>` / `TSoftClassPtr<T>` | 行の右端 |
 
 ジャンプ先があるときは、行の右クリックメニューにも「〜 の定義へジャンプ」が出ます。
+
+![クラス参照の行の右クリックメニュー](Docs/Images/ja/context-menu.png)
 
 値が None のときと、複数選択で型がそろっていないときは、ボタンは出ません。ボタンを出すためだけに、未ロードの Blueprint をロードすることはありません。C++ の型にボタンが出るのは、エディタからソースを開けるときだけです。
 
@@ -35,6 +45,8 @@ Instanced Object や `FInstancedStruct` を多用すると、「どの型が入�
 
 **エディタの環境設定 > プラグイン > Property Type Navigator**（個人ごと）
 
+![エディタの環境設定](Docs/Images/ja/editor-preferences.png)
+
 | 項目 | 既定 | 内容 |
 |---|---|---|
 | 真横のボタンを表示 | オン | クラス選択の真横のボタン。オフにすると Instanced Object の行は標準の表示に戻り、右端のボタンを使います |
@@ -45,9 +57,17 @@ Instanced Object や `FInstancedStruct` を多用すると、「どの型が入�
 
 **プロジェクト設定 > プラグイン > Property Type Navigator**（全員で共有。`DefaultEditor.ini` に保存）
 
+![プロジェクト設定](Docs/Images/ja/project-settings.png)
+
 | 項目 | 既定 | 内容 |
 |---|---|---|
 | EditDefaultsOnly の子を隠すパッケージ | 空 | 真横のボタンが付いた行の中で、ここに書いたパッケージ（例: `/Script/MyModule`）のクラスが宣言した `EditDefaultsOnly` の子を隠します |
+
+次の例の `Designer Note` は、`/Script/PTNSample` のクラスが宣言した `EditDefaultsOnly` のプロパティです。
+
+| パッケージを書いていないとき | パッケージを書いたとき |
+|---|---|
+| ![Designer Note が出る](Docs/Images/ja/defaults-only-shown.png) | ![Designer Note が隠れる](Docs/Images/ja/defaults-only-hidden.png) |
 
 プロジェクト設定の注意:
 
