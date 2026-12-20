@@ -2,8 +2,8 @@
 #include "PTNRowExtension.h"
 #include "PTNInstancedCustomization.h"
 #include "PTNNavigation.h"
+#include "PTNSettings.h"
 #include "PTNTargetResolver.h"
-#include "PropertyTypeNavigatorSettings.h"
 #include "Editor.h"
 #include "IDetailTreeNode.h"
 #include "IDetailsView.h"
@@ -12,7 +12,7 @@
 #include "TimerManager.h"
 
 #define LOCTEXT_NAMESPACE "PropertyTypeNavigator"
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 namespace
 {
@@ -43,7 +43,7 @@ void ReserveWidening(const TWeakPtr<IDetailTreeNode>& WeakOwnerTreeNode)
 void HandleGlobalRowExtension(const FOnGenerateGlobalRowExtensionArgs& Args, TArray<FPropertyRowExtensionButton>& OutButtons)
 {
 	TSharedPtr<IPropertyHandle> Handle = Args.PropertyHandle;
-	if (!GetDefault<UPropertyTypeNavigatorSettings>()->bShowRowButton || !IsValidHandle(Handle)
+	if (!GetDefault<UPTNSettings>()->bShowRowButton || !IsValidHandle(Handle)
 		|| !IsSupportedProperty(Handle->GetProperty()) || HasInlineButtonForRow(Handle)) { return; }
 	FPropertyRowExtensionButton& Button = OutButtons.AddDefaulted_GetRef();
 	Button.Icon = TAttribute<FSlateIcon>::CreateLambda([Handle]() { return ResolveTarget(Handle).IsAssetTarget() ? GetAssetIcon() : GetSourceIcon(); });
@@ -56,7 +56,7 @@ void HandleGlobalRowExtension(const FOnGenerateGlobalRowExtensionArgs& Args, TAr
 		FIsActionButtonVisible::CreateLambda([Handle, WeakOwnerTreeNode = Args.OwnerTreeNode]()
 		{
 			const bool bVisible = ResolveTarget(Handle).IsValid();
-			if (bVisible && GetDefault<UPropertyTypeNavigatorSettings>()->bAutoWidenRightColumn) { ReserveWidening(WeakOwnerTreeNode); }
+			if (bVisible && GetDefault<UPTNSettings>()->bAutoWidenRightColumn) { ReserveWidening(WeakOwnerTreeNode); }
 			return bVisible;
 		}));
 }

@@ -1,6 +1,6 @@
 // Copyright 2026 pafuhana1213. All Rights Reserved.
 #include "PTNTargetResolver.h"
-#include "PropertyTypeNavigatorSettings.h"
+#include "PTNSettings.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Engine/Blueprint.h"
 #include "Modules/ModuleManager.h"
@@ -10,7 +10,7 @@
 #include "UObject/SoftObjectPtr.h"
 #include "UObject/UnrealType.h"
 
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 bool FPTNTarget::IsValid() const
 {
@@ -54,7 +54,7 @@ bool IsSupportedProperty(const FProperty* Property)
 
 	if (CastField<FClassProperty>(Property) != nullptr || CastField<FSoftClassProperty>(Property) != nullptr)
 	{
-		return GetDefault<UPropertyTypeNavigatorSettings>()->bIncludeClassReferences;
+		return GetDefault<UPTNSettings>()->bIncludeClassReferences;
 	}
 
 	if (CastField<FSoftObjectProperty>(Property) != nullptr)

@@ -1,19 +1,19 @@
 // Copyright 2026 pafuhana1213. All Rights Reserved.
 #include "PTNRowMenu.h"
 #include "PTNNavigation.h"
+#include "PTNSettings.h"
 #include "PTNTargetResolver.h"
-#include "PropertyTypeNavigatorSettings.h"
 #include "DetailRowMenuContext.h"
 #include "Framework/Commands/UIAction.h"
 #include "PropertyHandle.h"
 #include "ToolMenus.h"
 
 #define LOCTEXT_NAMESPACE "PropertyTypeNavigator"
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 void PopulateRowContextMenu(UToolMenu* InMenu)
 {
-	if (InMenu == nullptr || !GetDefault<UPropertyTypeNavigatorSettings>()->bShowContextMenu) { return; }
+	if (InMenu == nullptr || !GetDefault<UPTNSettings>()->bShowContextMenu) { return; }
 	const UDetailRowMenuContext* Context = InMenu->FindContext<UDetailRowMenuContext>();
 	if (Context == nullptr) { return; }
 	TSharedPtr<IPropertyHandle> TargetHandle;

@@ -10,7 +10,7 @@ This repository contains the plugin and a small sample project to try it.
 |---|---|
 | [Plugins/PropertyTypeNavigator](Plugins/PropertyTypeNavigator) | The plugin. See its [README](Plugins/PropertyTypeNavigator/README.md) for features, settings and limitations. |
 | `Source/PTNSample` | Sample C++ classes (actions, effects and a data asset). |
-| `Content/PropertyTypeNavigatorSample` | Sample assets: a Blueprint action, a Blueprint actor, a user-defined struct and a data asset that uses them. |
+| `Content/PTNSample` | Sample assets: a Blueprint action, a Blueprint actor, a user-defined struct and a data asset that uses them. |
 | `Scripts/create_sample_assets.py` | Recreates the sample assets. |
 
 ## Requirements
@@ -21,7 +21,7 @@ This repository contains the plugin and a small sample project to try it.
 ## Try the sample
 
 1. Right-click `PTNSample.uproject` and choose **Generate Visual Studio project files**, then build the `PTNSampleEditor` target. You can also open the `.uproject` and let the editor build it.
-2. Open **Content/PropertyTypeNavigatorSample/DA_PropertyTypeNavigatorSample**.
+2. Open **Content/PTNSample/DA_PTNSample**.
 3. Use the small button on each row, or right-click a row and choose **Go to Definition of ...**.
 
 | Category | What to try |

@@ -5,7 +5,7 @@
 
 class UToolMenu;
 
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 void PopulateRowContextMenu(UToolMenu* InMenu);
 }

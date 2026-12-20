@@ -2,8 +2,8 @@
 
 #include "PTNInstancedCustomization.h"
 #include "PTNNavigation.h"
+#include "PTNSettings.h"
 #include "PTNTargetResolver.h"
-#include "PropertyTypeNavigatorSettings.h"
 
 #include "DetailWidgetRow.h"
 #include "IDetailChildrenBuilder.h"
@@ -18,7 +18,7 @@
 #include "Widgets/SBoxPanel.h"
 
 #define LOCTEXT_NAMESPACE "PropertyTypeNavigator"
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 namespace
 {
@@ -97,7 +97,7 @@ class FPTNObjectIdentifier final : public IPropertyTypeIdentifier
 public:
 	virtual bool IsPropertyTypeCustomized(const IPropertyHandle& Handle) const override
 	{
-		return GetDefault<UPropertyTypeNavigatorSettings>()->bShowInlineButton && IsInstancedObjectProperty(Handle.GetProperty());
+		return GetDefault<UPTNSettings>()->bShowInlineButton && IsInstancedObjectProperty(Handle.GetProperty());
 	}
 };
 
@@ -140,7 +140,7 @@ public:
 		{
 			uint32 NumChildren = 0;
 			ObjectHandle->GetNumChildren(NumChildren);
-			const TArray<FName>& Packages = GetDefault<UPropertyTypeNavigatorProjectSettings>()->HideDefaultsOnlyChildrenPackages;
+			const TArray<FName>& Packages = GetDefault<UPTNProjectSettings>()->HideDefaultsOnlyChildrenPackages;
 			for (uint32 Index = 0; Index < NumChildren; ++Index)
 			{
 				TSharedPtr<IPropertyHandle> Child = ObjectHandle->GetChildHandle(Index);

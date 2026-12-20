@@ -22,8 +22,8 @@ Plugins/PropertyTypeNavigator/
 │   └── Localization/PropertyTypeNavigator.ini   # 翻訳の収集の設定
 ├── Content/Localization/PropertyTypeNavigator/  # 日本語の翻訳
 └── Source/PropertyTypeNavigator/Private/
-    ├── PropertyTypeNavigatorModule.cpp      # 登録と解除、設定変更の購読だけ
-    ├── PropertyTypeNavigatorSettings.*      # 設定 2 クラス（個人用・プロジェクト用）
+    ├── PTNModule.cpp                        # 登録と解除、設定変更の購読だけ
+    ├── PTNSettings.*                        # 設定 2 クラス（個人用・プロジェクト用）
     ├── PTNTargetResolver.*                  # 対象の判定と、値からジャンプ先を求める処理
     ├── PTNNavigation.*                      # ジャンプの実行、アイコン、ツールチップ
     ├── PTNInstancedCustomization.*          # 経路 A
@@ -31,6 +31,8 @@ Plugins/PropertyTypeNavigator/
     ├── PTNRowMenu.*                         # 経路 C
     └── Tests/                               # 自動テスト
 ```
+
+命名: プラグイン・モジュール・翻訳ターゲット・テスト名など外から見える識別子は `PropertyTypeNavigator`、C++ のファイル・型・名前空間（`UE::PTN`）とサンプルは `PTN` で統一する。
 
 `EnabledByDefault: true` にしておくと `.uproject` を変更せずフォルダを置くだけで有効になる。
 
@@ -206,8 +208,8 @@ Menu->AddDynamicSection("PropertyTypeNavigator",
 
 | クラス | 保存先 | 中身 |
 |---|---|---|
-| `UPropertyTypeNavigatorSettings` | 個人ごと（`EditorPerProjectUserSettings`） | 3 つの経路のオンオフ、クラス参照を含めるか、自動拡幅 |
-| `UPropertyTypeNavigatorProjectSettings` | `Config/DefaultEditor.ini`（`defaultconfig`） | `HideDefaultsOnlyChildrenPackages` |
+| `UPTNSettings` | 個人ごと（`EditorPerProjectUserSettings`） | 3 つの経路のオンオフ、クラス参照を含めるか、自動拡幅 |
+| `UPTNProjectSettings` | `Config/DefaultEditor.ini`（`defaultconfig`） | `HideDefaultsOnlyChildrenPackages` |
 
 - **配列をプロジェクト用に分けた理由**: 個人用の ini に配列の既定値を `+` で配ると、個人が消した要素が再起動で戻り得る。`defaultconfig` なら設定画面の変更が `DefaultEditor.ini` に直接入る
 - 真横のボタンは Identifier が false を返すことで切る。標準の行に戻るので、隠していた子も表示される

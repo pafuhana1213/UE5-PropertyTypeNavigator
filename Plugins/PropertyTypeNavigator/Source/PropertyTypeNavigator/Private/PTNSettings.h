@@ -3,11 +3,11 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DeveloperSettings.h"
-#include "PropertyTypeNavigatorSettings.generated.h"
+#include "PTNSettings.generated.h"
 
 /** Buttons and menu entries that jump to the type of a property value. These settings apply only to you. */
 UCLASS(config=EditorPerProjectUserSettings, meta=(DisplayName="Property Type Navigator"))
-class UPropertyTypeNavigatorSettings : public UDeveloperSettings
+class UPTNSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()
 public:
@@ -31,7 +31,7 @@ public:
 
 /** Settings of Property Type Navigator that are shared by everyone working on this project. */
 UCLASS(config=Editor, defaultconfig, meta=(DisplayName="Property Type Navigator"))
-class UPropertyTypeNavigatorProjectSettings : public UDeveloperSettings
+class UPTNProjectSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()
 public:

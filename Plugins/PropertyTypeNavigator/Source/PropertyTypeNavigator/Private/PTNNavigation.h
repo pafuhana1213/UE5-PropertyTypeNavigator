@@ -6,7 +6,7 @@
 
 class IPropertyHandle;
 
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 FSlateIcon GetAssetIcon();
 FSlateIcon GetSourceIcon();

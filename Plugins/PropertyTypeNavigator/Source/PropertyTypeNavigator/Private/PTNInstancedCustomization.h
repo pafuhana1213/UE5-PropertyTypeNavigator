@@ -6,7 +6,7 @@
 class FPropertyEditorModule;
 class IPropertyHandle;
 
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 void RegisterInstancedCustomization(FPropertyEditorModule& PropertyEditorModule);
 void UnregisterInstancedCustomization(FPropertyEditorModule& PropertyEditorModule);

@@ -2,7 +2,7 @@
 #include "PTNInstancedCustomization.h"
 #include "PTNRowExtension.h"
 #include "PTNRowMenu.h"
-#include "PropertyTypeNavigatorSettings.h"
+#include "PTNSettings.h"
 #include "Editor.h"
 #include "Engine/DeveloperSettings.h"
 #include "Modules/ModuleManager.h"
@@ -12,28 +12,28 @@
 #include "UObject/UObjectBase.h"
 #include "UObject/UObjectGlobals.h"
 
-class FPropertyTypeNavigatorModule : public IModuleInterface
+class FPTNModule : public IModuleInterface
 {
 public:
 	virtual void StartupModule() override
 	{
 		FPropertyEditorModule& PropertyEditorModule = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
-		UE::PropertyTypeNavigator::RegisterInstancedCustomization(PropertyEditorModule);
-		RowExtensionDelegateHandle = UE::PropertyTypeNavigator::RegisterRowExtension(PropertyEditorModule);
-		UToolMenus::RegisterStartupCallback(FSimpleMulticastDelegate::FDelegate::CreateRaw(this, &FPropertyTypeNavigatorModule::RegisterMenus));
-		UserSettingsChangedHandle = GetMutableDefault<UPropertyTypeNavigatorSettings>()->OnSettingChanged().AddRaw(this, &FPropertyTypeNavigatorModule::OnSettingsChanged);
-		ProjectSettingsChangedHandle = GetMutableDefault<UPropertyTypeNavigatorProjectSettings>()->OnSettingChanged().AddRaw(this, &FPropertyTypeNavigatorModule::OnSettingsChanged);
+		UE::PTN::RegisterInstancedCustomization(PropertyEditorModule);
+		RowExtensionDelegateHandle = UE::PTN::RegisterRowExtension(PropertyEditorModule);
+		UToolMenus::RegisterStartupCallback(FSimpleMulticastDelegate::FDelegate::CreateRaw(this, &FPTNModule::RegisterMenus));
+		UserSettingsChangedHandle = GetMutableDefault<UPTNSettings>()->OnSettingChanged().AddRaw(this, &FPTNModule::OnSettingsChanged);
+		ProjectSettingsChangedHandle = GetMutableDefault<UPTNProjectSettings>()->OnSettingChanged().AddRaw(this, &FPTNModule::OnSettingsChanged);
 	}
 
 	virtual void ShutdownModule() override
 	{
 		if (UObjectInitialized())
 		{
-			if (UPropertyTypeNavigatorSettings* Settings = GetMutableDefault<UPropertyTypeNavigatorSettings>())
+			if (UPTNSettings* Settings = GetMutableDefault<UPTNSettings>())
 			{
 				Settings->OnSettingChanged().Remove(UserSettingsChangedHandle);
 			}
-			if (UPropertyTypeNavigatorProjectSettings* Settings = GetMutableDefault<UPropertyTypeNavigatorProjectSettings>())
+			if (UPTNProjectSettings* Settings = GetMutableDefault<UPTNProjectSettings>())
 			{
 				Settings->OnSettingChanged().Remove(ProjectSettingsChangedHandle);
 			}
@@ -42,8 +42,8 @@ public:
 		UToolMenus::UnregisterOwner(this);
 		if (FPropertyEditorModule* PropertyEditorModule = FModuleManager::GetModulePtr<FPropertyEditorModule>("PropertyEditor"))
 		{
-			UE::PropertyTypeNavigator::UnregisterRowExtension(*PropertyEditorModule, RowExtensionDelegateHandle);
-			UE::PropertyTypeNavigator::UnregisterInstancedCustomization(*PropertyEditorModule);
+			UE::PTN::UnregisterRowExtension(*PropertyEditorModule, RowExtensionDelegateHandle);
+			UE::PTN::UnregisterInstancedCustomization(*PropertyEditorModule);
 		}
 	}
 
@@ -65,7 +65,7 @@ private:
 	{
 		FToolMenuOwnerScoped OwnerScoped(this);
 		UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(UE::PropertyEditor::RowContextMenuName);
-		Menu->AddDynamicSection("PropertyTypeNavigator", FNewToolMenuDelegate::CreateStatic(&UE::PropertyTypeNavigator::PopulateRowContextMenu));
+		Menu->AddDynamicSection("PropertyTypeNavigator", FNewToolMenuDelegate::CreateStatic(&UE::PTN::PopulateRowContextMenu));
 	}
 
 	FDelegateHandle RowExtensionDelegateHandle;
@@ -73,4 +73,4 @@ private:
 	FDelegateHandle ProjectSettingsChangedHandle;
 };
 
-IMPLEMENT_MODULE(FPropertyTypeNavigatorModule, PropertyTypeNavigator)
+IMPLEMENT_MODULE(FPTNModule, PropertyTypeNavigator)

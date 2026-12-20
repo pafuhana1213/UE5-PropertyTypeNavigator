@@ -9,7 +9,7 @@
 
 #define LOCTEXT_NAMESPACE "PropertyTypeNavigator"
 
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 FSlateIcon GetAssetIcon()
 {

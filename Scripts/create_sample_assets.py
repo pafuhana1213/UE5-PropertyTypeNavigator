@@ -4,7 +4,7 @@
 import unreal
 
 
-ROOT = "/Game/PropertyTypeNavigatorSample"
+ROOT = "/Game/PTNSample"
 
 
 def get_or_create(name, asset_class, factory):
@@ -41,7 +41,7 @@ def main():
 
     data_factory = unreal.DataAssetFactory()
     data_factory.set_editor_property("data_asset_class", unreal.PTNSampleDataAsset)
-    data_asset = get_or_create("DA_PropertyTypeNavigatorSample", unreal.PTNSampleDataAsset, data_factory)
+    data_asset = get_or_create("DA_PTNSample", unreal.PTNSampleDataAsset, data_factory)
 
     for blueprint in (action_bp, actor_bp):
         unreal.BlueprintEditorLibrary.compile_blueprint(blueprint)

@@ -5,7 +5,7 @@
 
 class FPropertyEditorModule;
 
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 FText GetRowButtonLabel();
 FDelegateHandle RegisterRowExtension(FPropertyEditorModule& PropertyEditorModule);

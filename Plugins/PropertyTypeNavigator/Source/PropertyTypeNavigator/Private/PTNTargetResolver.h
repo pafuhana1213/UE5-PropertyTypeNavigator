@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "PropertyHandle.h"
 
-namespace UE::PropertyTypeNavigator
+namespace UE::PTN
 {
 enum class EPTNTargetKind : uint8
 {

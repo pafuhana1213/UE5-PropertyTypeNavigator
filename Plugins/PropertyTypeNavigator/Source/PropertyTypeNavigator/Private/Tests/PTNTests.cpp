@@ -16,13 +16,13 @@
 #include "PropertyEditorModule.h"
 #include "PropertyEditorDelegates.h"
 #include "PropertyHandle.h"
-#include "PropertyTypeNavigatorSettings.h"
+#include "PTNSettings.h"
 #include "../PTNRowExtension.h"
 #include "Types/ISlateMetaData.h"
 #include "UObject/StrongObjectPtr.h"
 #include "Widgets/SWindow.h"
 
-namespace UE::PropertyTypeNavigator::Tests
+namespace UE::PTN::Tests
 {
 constexpr EAutomationTestFlags Flags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
 // Rows are only built when a window is really drawn, so these tests are skipped with -NullRHI.
@@ -30,8 +30,8 @@ constexpr EAutomationTestFlags WindowFlags = Flags | EAutomationTestFlags::NonNu
 
 struct FSettingsRestore
 {
-	UPropertyTypeNavigatorSettings* User = GetMutableDefault<UPropertyTypeNavigatorSettings>();
-	UPropertyTypeNavigatorProjectSettings* Project = GetMutableDefault<UPropertyTypeNavigatorProjectSettings>();
+	UPTNSettings* User = GetMutableDefault<UPTNSettings>();
+	UPTNProjectSettings* Project = GetMutableDefault<UPTNProjectSettings>();
 	bool bInline = User->bShowInlineButton;
 	bool bRow = User->bShowRowButton;
 	bool bClasses = User->bIncludeClassReferences;
@@ -200,10 +200,10 @@ struct FWindowRun
 };
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNRowsTest, "PropertyTypeNavigator.Rows", UE::PropertyTypeNavigator::Tests::Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNRowsTest, "PropertyTypeNavigator.Rows", UE::PTN::Tests::Flags)
 bool FPTNRowsTest::RunTest(const FString&)
 {
-	using namespace UE::PropertyTypeNavigator::Tests;
+	using namespace UE::PTN::Tests;
 	FSettingsRestore Restore;
 	TStrongObjectPtr<UPTNTestHolder> Holder = MakeHolder();
 	Restore.Project->HideDefaultsOnlyChildrenPackages.Reset();
@@ -215,10 +215,10 @@ bool FPTNRowsTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNChildrenTest, "PropertyTypeNavigator.Children", UE::PropertyTypeNavigator::Tests::Flags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNChildrenTest, "PropertyTypeNavigator.Children", UE::PTN::Tests::Flags)
 bool FPTNChildrenTest::RunTest(const FString&)
 {
-	using namespace UE::PropertyTypeNavigator::Tests;
+	using namespace UE::PTN::Tests;
 	FSettingsRestore Restore;
 	TStrongObjectPtr<UPTNTestHolder> Holder = MakeHolder();
 	Restore.User->bShowInlineButton = true;
@@ -253,10 +253,10 @@ bool FPTNChildrenTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNNoDuplicateTest, "PropertyTypeNavigator.NoDuplicate", UE::PropertyTypeNavigator::Tests::WindowFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNNoDuplicateTest, "PropertyTypeNavigator.NoDuplicate", UE::PTN::Tests::WindowFlags)
 bool FPTNNoDuplicateTest::RunTest(const FString&)
 {
-	using namespace UE::PropertyTypeNavigator::Tests;
+	using namespace UE::PTN::Tests;
 	TSharedRef<FWindowRun> Run = MakeShared<FWindowRun>();
 	Run->Settings->User->bShowInlineButton = true;
 	Run->Settings->User->bShowRowButton = true;
@@ -301,10 +301,10 @@ bool FPTNNoDuplicateTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNTwoViewsTest, "PropertyTypeNavigator.TwoViews", UE::PropertyTypeNavigator::Tests::WindowFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNTwoViewsTest, "PropertyTypeNavigator.TwoViews", UE::PTN::Tests::WindowFlags)
 bool FPTNTwoViewsTest::RunTest(const FString&)
 {
-	using namespace UE::PropertyTypeNavigator::Tests;
+	using namespace UE::PTN::Tests;
 	TSharedRef<FWindowRun> Run = MakeShared<FWindowRun>();
 	Run->Settings->User->bShowInlineButton = true;
 	Run->Settings->User->bShowRowButton = true;
@@ -334,13 +334,13 @@ bool FPTNTwoViewsTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNSettingsTest, "PropertyTypeNavigator.Settings", UE::PropertyTypeNavigator::Tests::WindowFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNSettingsTest, "PropertyTypeNavigator.Settings", UE::PTN::Tests::WindowFlags)
 bool FPTNSettingsTest::RunTest(const FString&)
 {
-	using namespace UE::PropertyTypeNavigator::Tests;
+	using namespace UE::PTN::Tests;
 	// Changes each setting the way the settings panel does, and checks that an open view follows without being refreshed here.
 	TSharedRef<FWindowRun> Run = MakeShared<FWindowRun>();
-	UPropertyTypeNavigatorSettings* User = Run->Settings->User;
+	UPTNSettings* User = Run->Settings->User;
 	User->bShowInlineButton = true;
 	User->bShowRowButton = true;
 	User->bAutoWidenRightColumn = false;
@@ -390,10 +390,10 @@ bool FPTNSettingsTest::RunTest(const FString&)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNWidthTest, "PropertyTypeNavigator.Width", UE::PropertyTypeNavigator::Tests::WindowFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNWidthTest, "PropertyTypeNavigator.Width", UE::PTN::Tests::WindowFlags)
 bool FPTNWidthTest::RunTest(const FString&)
 {
-	using namespace UE::PropertyTypeNavigator::Tests;
+	using namespace UE::PTN::Tests;
 	TSharedRef<FWindowRun> Run = MakeShared<FWindowRun>();
 	Run->Object->DeclaredAsObject = nullptr;
 	Run->Object->DeclaredAsObjectArray.Reset();
