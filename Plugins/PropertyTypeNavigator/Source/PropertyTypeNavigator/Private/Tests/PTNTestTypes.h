@@ -2,6 +2,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "StructUtils/InstancedStruct.h"
 #include "Templates/SubclassOf.h"
 #include "UObject/Object.h"
 #include "PTNTestTypes.generated.h"
@@ -25,6 +26,13 @@ public:
 	UPROPERTY(EditAnywhere, Instanced, Category="Derived") TObjectPtr<UPTNTestBase> Nested;
 };
 
+USTRUCT()
+struct FPTNTestStruct
+{
+	GENERATED_BODY()
+	UPROPERTY(EditAnywhere, Category="Struct") TSubclassOf<UObject> StructClass;
+};
+
 UCLASS(Transient, HideDropdown, NotBlueprintable)
 class UPTNTestHolder : public UObject
 {
@@ -34,4 +42,5 @@ public:
 	UPROPERTY(EditAnywhere, Instanced, Category="Values") TArray<TObjectPtr<UObject>> DeclaredAsObjectArray;
 	UPROPERTY(EditAnywhere, Instanced, Category="Values") TObjectPtr<UPTNTestBase> TypedValue;
 	UPROPERTY(EditAnywhere, Category="Classes") TSubclassOf<UObject> ClassValue;
+	UPROPERTY(EditAnywhere, Category="Structs") FInstancedStruct StructValue;
 };

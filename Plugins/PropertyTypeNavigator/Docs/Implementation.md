@@ -198,9 +198,19 @@ Handle = PEM.GetGlobalRowExtensionDelegate().AddStatic(&HandleGlobalRowExtension
 UToolMenu* Menu = UToolMenus::Get()->ExtendMenu(UE::PropertyEditor::RowContextMenuName);
 Menu->AddDynamicSection("PropertyTypeNavigator",
     FNewToolMenuDelegate::CreateStatic(&PopulateRowContextMenu));
-// PopulateRowContextMenu: メニューを開くたびに評価。ResolveTarget が有効なときだけ
+// PopulateRowContextMenu: "Edit" に AddDynamicEntry(FNewToolMenuDelegateLegacy) を 1 つ足す。
+// その中で行のハンドルを求め、ResolveTarget が有効なときだけ
 // 「Go to Definition of {型名}」エントリを追加（対象外の行では項目自体が出ない）
 ```
+
+### ハマりどころ: `PropertyHandles` に行自身が入っていない
+
+`UDetailRowMenuContext::PropertyHandles` は `GetPropertyHandles(true)` の結果で、**子を持つ行では子孫のハンドルだけ**が入る。行自身が入るのは、子が無い行だけ（`SDetailTableRowBase.cpp`、`SDetailSingleItemRow.cpp`）。そのまま対象を探すと、Instanced Object の行に項目が出なかったり、中の子の型へ飛ぶ項目が出たりする。
+
+- 子を持つ行では、先頭のハンドルから `GetParentHandle()` でたどる。値と中身の間にはプロパティの無いノードが挟まるので飛ばす。カテゴリはそれ自体が 1 つの行なので、そこで止める
+- 子を持つかどうかは、エンジンが足す `Expansion` の `CollapseAll` の有無で見分ける。ハンドルの並びだけでは「子が 1 つの行」と「その子の行」を区別できない
+- **動的セクションの中からは、ほかのセクションの項目が見えない**。1 つずつ空の一時メニューで組み立てられるため（`UToolMenus::AssembleMenu`）。`FNewToolMenuDelegateLegacy` は、組み上がったメニュー全体を受け取って後から呼ばれるので、こちらを使う
+- 構造体の中のカテゴリの行（`IDetailGroup`）は、ハンドルを持たず構造体の行と区別できない。その構造体へのジャンプが出る
 
 登録は `UToolMenus::RegisterStartupCallback` + `FToolMenuOwnerScoped`、解除は `UnRegisterStartupCallback` / `UnregisterOwner`。
 
@@ -233,6 +243,7 @@ UnrealEditor-Cmd.exe <Project>.uproject -run=GatherText -config=Plugins/Property
 |---|---|
 | `PropertyTypeNavigator.Rows` | 真横のボタンのオンとオフで、行の並びと見出しが同じ |
 | `PropertyTypeNavigator.Children` | 設定したパッケージの `EditDefaultsOnly` の子だけが隠れる |
+| `PropertyTypeNavigator.Menu` | すべての行を右クリックし、行自身の型へのジャンプだけが出る。配列の親やカテゴリには出ない |
 | `PropertyTypeNavigator.NoDuplicate` | ボタンが 1 行に 1 つ。配列の追加・並べ替え・削除のあとも同じ |
 | `PropertyTypeNavigator.TwoViews` | 同じオブジェクトを 2 つの Details で開いても混ざらない |
 | `PropertyTypeNavigator.Settings` | 設定の変更が、開いたままの Details に反映される |

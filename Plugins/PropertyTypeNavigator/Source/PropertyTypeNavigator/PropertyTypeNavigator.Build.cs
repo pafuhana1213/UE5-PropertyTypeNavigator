@@ -20,6 +20,7 @@ public class PropertyTypeNavigator : ModuleRules
 			{
 				"CoreUObject",
 				"Engine",
+				"InputCore",
 				"Slate",
 				"SlateCore",
 				"PropertyEditor",

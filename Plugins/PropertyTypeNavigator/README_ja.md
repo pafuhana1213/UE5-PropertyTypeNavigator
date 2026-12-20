@@ -65,7 +65,7 @@ Instanced Object や `FInstancedStruct` を多用すると、「どの型が入�
 
 ## テスト
 
-自動テストは、Session Frontend の `PropertyTypeNavigator.` の下にあります。6 件のうち 4 件は実際の窓を使うので、`-NullRHI` を付けると一覧に出ません。
+自動テストは、Session Frontend の `PropertyTypeNavigator.` の下にあります。7 件のうち 5 件は実際の窓を使うので、`-NullRHI` を付けると一覧に出ません。
 
 ## 仕組み
 

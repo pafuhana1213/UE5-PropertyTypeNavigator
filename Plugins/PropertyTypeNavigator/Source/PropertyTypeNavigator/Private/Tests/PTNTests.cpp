@@ -21,6 +21,7 @@
 #include "Types/ISlateMetaData.h"
 #include "UObject/StrongObjectPtr.h"
 #include "Widgets/SWindow.h"
+#include "Widgets/Text/STextBlock.h"
 
 namespace UE::PTN::Tests
 {
@@ -34,6 +35,7 @@ struct FSettingsRestore
 	UPTNProjectSettings* Project = GetMutableDefault<UPTNProjectSettings>();
 	bool bInline = User->bShowInlineButton;
 	bool bRow = User->bShowRowButton;
+	bool bMenu = User->bShowContextMenu;
 	bool bClasses = User->bIncludeClassReferences;
 	bool bWiden = User->bAutoWidenRightColumn;
 	TArray<FName> Packages = Project->HideDefaultsOnlyChildrenPackages;
@@ -41,6 +43,7 @@ struct FSettingsRestore
 	{
 		User->bShowInlineButton = bInline;
 		User->bShowRowButton = bRow;
+		User->bShowContextMenu = bMenu;
 		User->bIncludeClassReferences = bClasses;
 		User->bAutoWidenRightColumn = bWiden;
 		Project->HideDefaultsOnlyChildrenPackages = Packages;
@@ -107,6 +110,22 @@ int32 CountInlineButtons(const TSharedRef<SWidget>& Widget)
 	FChildren* Children = Widget->GetAllChildren();
 	for (int32 Index = 0; Index < Children->Num(); ++Index) { Count += CountInlineButtons(Children->GetChildAt(Index)); }
 	return Count;
+}
+
+void CollectWidgets(const TSharedRef<SWidget>& Widget, FName Type, TArray<TSharedRef<SWidget>>& Widgets)
+{
+	if (Widget->GetType() == Type) { Widgets.Add(Widget); }
+	FChildren* Children = Widget->GetAllChildren();
+	for (int32 Index = 0; Index < Children->Num(); ++Index) { CollectWidgets(Children->GetChildAt(Index), Type, Widgets); }
+}
+
+TArray<FString> CollectTexts(const TSharedRef<SWidget>& Widget)
+{
+	TArray<TSharedRef<SWidget>> Blocks;
+	CollectWidgets(Widget, TEXT("STextBlock"), Blocks);
+	TArray<FString> Texts;
+	for (const TSharedRef<SWidget>& Block : Blocks) { Texts.Add(StaticCastSharedRef<STextBlock>(Block)->GetText().ToString()); }
+	return Texts;
 }
 
 class FAlternateObjectCustomization final : public IPropertyTypeCustomization
@@ -250,6 +269,69 @@ bool FPTNChildrenTest::RunTest(const FString&)
 	{
 		AddError(FString::Printf(TEXT("Removed rows=%d categories=%d. Expected:\n%s\nGot:\n%s"), NumRemoved, NumRemovedCategories, *Expected, *Hidden));
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPTNMenuTest, "PropertyTypeNavigator.Menu", UE::PTN::Tests::WindowFlags)
+bool FPTNMenuTest::RunTest(const FString&)
+{
+	using namespace UE::PTN::Tests;
+	// Right-clicks every row and reads the menu that opens.
+	TSharedRef<FWindowRun> Run = MakeShared<FWindowRun>();
+	Run->Settings->User->bShowInlineButton = true;
+	Run->Settings->User->bShowContextMenu = true;
+	Run->Settings->User->bIncludeClassReferences = true;
+	Run->Object->ClassValue = UPTNTestBase::StaticClass();
+	Run->Object->StructValue.InitializeAs<FPTNTestStruct>();
+	Run->Object->StructValue.GetMutable<FPTNTestStruct>().StructClass = UPTNTestDerived::StaticClass();
+	Run->View = MakeView(Run->Object.Get());
+	Run->Window = Show(Run->View.ToSharedRef());
+	// Only rows that fit in the window are built.
+	Run->Window->Resize(FVector2D(800, 2000));
+	ADD_LATENT_AUTOMATION_COMMAND(FFunctionLatentCommand([this, Run]()
+	{
+		if (++Run->Frames < 15) { return false; }
+		const FString Base = UPTNTestBase::StaticClass()->GetDisplayNameText().ToString();
+		const FString Derived = UPTNTestDerived::StaticClass()->GetDisplayNameText().ToString();
+		const FString Struct = FPTNTestStruct::StaticStruct()->GetDisplayNameText().ToString();
+		const TArray<FString> Types = {Base, Derived, Struct};
+		// Every other row, including the array itself and the categories, must not have the entry.
+		const TMap<FString, FString> Expected = {
+			{TEXT("Declared as Object"), Derived}, {TEXT("Nested"), Base}, {TEXT("Typed Value"), Base},
+			{TEXT("Class Value"), Base}, {TEXT("Struct Value"), Struct}, {TEXT("Struct Class"), Derived}};
+
+		TArray<TSharedRef<SWidget>> Rows;
+		CollectWidgets(Run->Window.ToSharedRef(), TEXT("SDetailSingleItemRow"), Rows);
+		CollectWidgets(Run->Window.ToSharedRef(), TEXT("SDetailCategoryTableRow"), Rows);
+		int32 NumFound = 0;
+		int32 NumElements = 0;
+		for (const TSharedRef<SWidget>& Row : Rows)
+		{
+			const TArray<FString> RowTexts = CollectTexts(Row);
+			const FString RowName = RowTexts.IsEmpty() ? FString() : RowTexts[0];
+			const bool bElement = RowTexts.ContainsByPredicate([](const FString& Text) { return Text.Contains(TEXT("[")); });
+			NumElements += bElement ? 1 : 0;
+			const FString ExpectedType = bElement ? Base : Expected.FindRef(RowName);
+
+			const FVector2D Position = Row->GetCachedGeometry().GetAbsolutePosition();
+			Row->OnMouseButtonUp(Row->GetCachedGeometry(), FPointerEvent(0, Position, Position, TSet<FKey>(), EKeys::RightMouseButton, 0.f, FModifierKeysState()));
+			// The menu opens as a child window.
+			const TArray<TSharedRef<SWindow>>& MenuWindows = Run->Window->GetChildWindows();
+			if (MenuWindows.IsEmpty()) { AddError(FString::Printf(TEXT("No menu for row '%s'"), *RowName)); continue; }
+			FString FoundType;
+			for (const FString& Text : CollectTexts(MenuWindows.Last()))
+			{
+				for (const FString& Type : Types) { if (Text.Contains(Type)) { FoundType += Type; } }
+			}
+			FSlateApplication::Get().DismissAllMenus();
+			if (FoundType != ExpectedType) { AddError(FString::Printf(TEXT("Row '%s': expected '%s', got '%s'"), *RowName, *ExpectedType, *FoundType)); }
+			NumFound += ExpectedType.IsEmpty() ? 0 : 1;
+		}
+		TestEqual(TEXT("Array elements"), NumElements, 1);
+		TestEqual(TEXT("Supported rows"), NumFound, Expected.Num() + 1);
+		TestTrue(TEXT("Other rows"), Rows.Num() > NumFound);
+		return true;
+	}));
 	return true;
 }
 

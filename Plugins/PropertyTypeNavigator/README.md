@@ -65,7 +65,7 @@ Details panels that are already open follow a change of settings. Other views of
 
 ## Tests
 
-The automated tests are under `PropertyTypeNavigator.` in the Session Frontend. Four of the six tests need a real window and are left out when you run with `-NullRHI`.
+The automated tests are under `PropertyTypeNavigator.` in the Session Frontend. Five of the seven tests need a real window and are left out when you run with `-NullRHI`.
 
 ## More information
 
