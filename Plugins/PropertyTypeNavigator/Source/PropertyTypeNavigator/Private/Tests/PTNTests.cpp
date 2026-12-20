@@ -204,6 +204,23 @@ struct FWindowRun
 		}
 	}
 
+	// Position of the row button when the toolbar already holds one button, as it does with Reset to Default.
+	int32 FindRowButton(FName PropertyName)
+	{
+		TGuardValue<bool> Guard(bReplaying, true);
+		FPropertyEditorModule& Editor = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
+		for (const FOnGenerateGlobalRowExtensionArgs& Args : RowArgs)
+		{
+			const FProperty* Property = Args.PropertyHandle->IsValidHandle() ? Args.PropertyHandle->GetProperty() : nullptr;
+			if (!Args.OwnerTreeNode.IsValid() || Property == nullptr || Property->GetFName() != PropertyName) { continue; }
+			TArray<FPropertyRowExtensionButton> Buttons;
+			Buttons.AddDefaulted();
+			Editor.GetGlobalRowExtensionDelegate().Broadcast(Args, Buttons);
+			return Buttons.IndexOfByPredicate([](const FPropertyRowExtensionButton& Button) { return Button.Label.Get().EqualTo(GetRowButtonLabel()); });
+		}
+		return INDEX_NONE;
+	}
+
 	~FWindowRun()
 	{
 		if (Observer.IsValid())
@@ -240,34 +257,38 @@ bool FPTNChildrenTest::RunTest(const FString&)
 	using namespace UE::PTN::Tests;
 	FSettingsRestore Restore;
 	TStrongObjectPtr<UPTNTestHolder> Holder = MakeHolder();
-	Restore.User->bShowInlineButton = true;
-	Restore.Project->HideDefaultsOnlyChildrenPackages.Reset();
-	const FString All = GenerateTree(Holder.Get());
-
-	// A package that declares none of the children must not change anything.
-	Restore.Project->HideDefaultsOnlyChildrenPackages = {TEXT("/Script/Engine")};
-	const FString Unrelated = GenerateTree(Holder.Get());
-	if (Unrelated != All) { AddError(FString::Printf(TEXT("An unrelated package changed the rows. Before:\n%s\nAfter:\n%s"), *All, *Unrelated)); }
-
-	// Only the DefaultsOnly rows disappear, along with the category that contains nothing else.
-	Restore.Project->HideDefaultsOnlyChildrenPackages = {TEXT("/Script/PropertyTypeNavigator")};
-	const FString Hidden = GenerateTree(Holder.Get());
-	TArray<FString> Lines;
-	All.ParseIntoArrayLines(Lines);
-	FString Expected;
-	int32 NumRemoved = 0;
-	int32 NumRemovedCategories = 0;
-	for (int32 Index = 0; Index < Lines.Num(); ++Index)
+	// Hiding works the same with and without the inline button.
+	for (const bool bInline : {true, false})
 	{
-		// The category row comes directly before its only child.
-		const bool bCategoryOfHiddenOnly = Lines.IsValidIndex(Index + 1) && Lines[Index + 1].Contains(TEXT("DefaultsOnlyAlone"));
-		if (bCategoryOfHiddenOnly) { ++NumRemovedCategories; }
-		if (bCategoryOfHiddenOnly || Lines[Index].Contains(TEXT("DefaultsOnly"))) { ++NumRemoved; continue; }
-		Expected += Lines[Index] + TEXT("\n");
-	}
-	if (NumRemoved == 0 || NumRemovedCategories == 0 || Hidden != Expected)
-	{
-		AddError(FString::Printf(TEXT("Removed rows=%d categories=%d. Expected:\n%s\nGot:\n%s"), NumRemoved, NumRemovedCategories, *Expected, *Hidden));
+		Restore.User->bShowInlineButton = bInline;
+		Restore.Project->HideDefaultsOnlyChildrenPackages.Reset();
+		const FString All = GenerateTree(Holder.Get());
+
+		// A package that declares none of the children must not change anything.
+		Restore.Project->HideDefaultsOnlyChildrenPackages = {TEXT("/Script/Engine")};
+		const FString Unrelated = GenerateTree(Holder.Get());
+		if (Unrelated != All) { AddError(FString::Printf(TEXT("An unrelated package changed the rows. Before:\n%s\nAfter:\n%s"), *All, *Unrelated)); }
+
+		// Only the DefaultsOnly rows disappear, along with the category that contains nothing else.
+		Restore.Project->HideDefaultsOnlyChildrenPackages = {TEXT("/Script/PropertyTypeNavigator")};
+		const FString Hidden = GenerateTree(Holder.Get());
+		TArray<FString> Lines;
+		All.ParseIntoArrayLines(Lines);
+		FString Expected;
+		int32 NumRemoved = 0;
+		int32 NumRemovedCategories = 0;
+		for (int32 Index = 0; Index < Lines.Num(); ++Index)
+		{
+			// The category row comes directly before its only child.
+			const bool bCategoryOfHiddenOnly = Lines.IsValidIndex(Index + 1) && Lines[Index + 1].Contains(TEXT("DefaultsOnlyAlone"));
+			if (bCategoryOfHiddenOnly) { ++NumRemovedCategories; }
+			if (bCategoryOfHiddenOnly || Lines[Index].Contains(TEXT("DefaultsOnly"))) { ++NumRemoved; continue; }
+			Expected += Lines[Index] + TEXT("\n");
+		}
+		if (NumRemoved == 0 || NumRemovedCategories == 0 || Hidden != Expected)
+		{
+			AddError(FString::Printf(TEXT("Inline=%d, removed rows=%d categories=%d. Expected:\n%s\nGot:\n%s"), bInline, NumRemoved, NumRemovedCategories, *Expected, *Hidden));
+		}
 	}
 	return true;
 }
@@ -444,11 +465,11 @@ bool FPTNSettingsTest::RunTest(const FString&)
 			if (Property && Property->GetFName() == TEXT("DefaultsOnly")) { ++DefaultsOnly; }
 		}
 
-		// 0: defaults, 1: package configured, 2: package removed, 3: inline button off, 4: row button off as well.
+		// 0: inline button on, 1: package configured, 2: package removed, 3: inline button off, 4: package configured again, 5: row button off as well.
 		const int32 Step = Run->Step++;
 		const bool bInlineExpected = Step <= 2;
-		const bool bRowExpected = Step == 3;
-		const bool bDefaultsOnlyExpected = Step != 1;
+		const bool bRowExpected = Step == 3 || Step == 4;
+		const bool bDefaultsOnlyExpected = Step != 1 && Step < 4;
 		if (Rows == 0 || Inline != (bInlineExpected ? Rows : 0) || RowButtons != (bRowExpected ? Rows : 0) || (DefaultsOnly > 0) != bDefaultsOnlyExpected)
 		{
 			AddError(FString::Printf(TEXT("Step %d: rows=%d inline=%d (expected on=%d) right=%d (expected on=%d) DefaultsOnly rows=%d (expected shown=%d)"),
@@ -461,7 +482,8 @@ bool FPTNSettingsTest::RunTest(const FString&)
 		case 0: Run->Settings->Project->HideDefaultsOnlyChildrenPackages.Add(TEXT("/Script/PropertyTypeNavigator")); Changed = Run->Settings->Project; break;
 		case 1: Run->Settings->Project->HideDefaultsOnlyChildrenPackages.Reset(); Changed = Run->Settings->Project; break;
 		case 2: User->bShowInlineButton = false; break;
-		case 3: User->bShowRowButton = false; break;
+		case 3: Run->Settings->Project->HideDefaultsOnlyChildrenPackages.Add(TEXT("/Script/PropertyTypeNavigator")); Changed = Run->Settings->Project; break;
+		case 4: User->bShowRowButton = false; break;
 		default: return true;
 		}
 		Run->RowArgs.Reset();
@@ -486,6 +508,7 @@ bool FPTNWidthTest::RunTest(const FString&)
 	Run->Settings->User->bAutoWidenRightColumn = true;
 	Run->View = MakeView(Run->Object.Get());
 	Run->InitialWidth = Run->View->GetRightColumnMinWidth();
+	FWindowRun::Observe(Run);
 	Run->Window = Show(Run->View.ToSharedRef());
 	ADD_LATENT_AUTOMATION_COMMAND(FFunctionLatentCommand([this, Run]()
 	{
@@ -497,6 +520,8 @@ bool FPTNWidthTest::RunTest(const FString&)
 		{
 			AddError(FString::Printf(TEXT("Width step %d: expected +%.1f, got +%.1f"), Run->Step, Expected, Difference));
 		}
+		// After Reset to Default while the column is narrow, before it once there is room for both.
+		TestEqual(FString::Printf(TEXT("Button position in step %d"), Run->Step), Run->FindRowButton(TEXT("ClassValue")), Run->Step == 0 ? 1 : 0);
 		if (Run->Step++ == 0)
 		{
 			Run->Object->ClassValue = UPTNTestBase::StaticClass();

@@ -30,7 +30,7 @@ This repository contains the plugin and a small sample project to try it.
 
 ### 1 Instanced Objects
 
-![Instanced object rows, with the button next to the class picker](Plugins/PropertyTypeNavigator/Docs/Images/en/instanced-objects.png)
+![Instanced object rows, with the button at the right end](Plugins/PropertyTypeNavigator/Docs/Images/en/instanced-objects.png)
 
 - `Main Action` holds a Blueprint action: the button selects `BP_SampleAction_Custom` in the Content Browser.
 - The entries of `Actions` are C++ classes: the button opens the source in your IDE.

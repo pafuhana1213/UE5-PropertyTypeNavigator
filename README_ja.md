@@ -30,7 +30,7 @@ Unreal Editor の Details パネルの行から、その行が持つ型の定義
 
 ### 1 Instanced Objects
 
-![Instanced Object の行。ボタンはクラス選択の真横に出る](Plugins/PropertyTypeNavigator/Docs/Images/ja/instanced-objects.png)
+![Instanced Object の行。ボタンは行の右端に出る](Plugins/PropertyTypeNavigator/Docs/Images/ja/instanced-objects.png)
 
 - `Main Action` は BP の行動で、ボタンで `BP_SampleAction_Custom` が Content Browser で選ばれます
 - `Actions` の要素は C++ のクラスで、ボタンで IDE にソースが開きます

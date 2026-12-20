@@ -97,7 +97,9 @@ class FPTNObjectIdentifier final : public IPropertyTypeIdentifier
 public:
 	virtual bool IsPropertyTypeCustomized(const IPropertyHandle& Handle) const override
 	{
-		return GetDefault<UPTNSettings>()->bShowInlineButton && IsInstancedObjectProperty(Handle.GetProperty());
+		// Leave the standard row alone unless there is something to add or to hide.
+		return (GetDefault<UPTNSettings>()->bShowInlineButton || !GetDefault<UPTNProjectSettings>()->HideDefaultsOnlyChildrenPackages.IsEmpty())
+			&& IsInstancedObjectProperty(Handle.GetProperty());
 	}
 };
 
@@ -109,10 +111,16 @@ public:
 
 	virtual void CustomizeHeader(TSharedRef<IPropertyHandle> PropertyHandle, FDetailWidgetRow& HeaderRow, IPropertyTypeCustomizationUtils&) override
 	{
+		HeaderRow.NameContent()[PropertyHandle->CreatePropertyNameWidget()];
+		if (!GetDefault<UPTNSettings>()->bShowInlineButton)
+		{
+			HeaderRow.ValueContent().MinDesiredWidth(250.f)[PropertyHandle->CreatePropertyValueWidget(false)];
+			return;
+		}
+
 		TSharedPtr<IPropertyHandle> Handle = PropertyHandle;
 		RegisterRow(Handle);
-		HeaderRow.NameContent()[PropertyHandle->CreatePropertyNameWidget()]
-			.ValueContent().MinDesiredWidth(250.f)
+		HeaderRow.ValueContent().MinDesiredWidth(250.f)
 			[
 				SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().FillWidth(1.f)[PropertyHandle->CreatePropertyValueWidget(false)]

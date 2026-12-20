@@ -40,8 +40,8 @@ Plugins/PropertyTypeNavigator/
 
 | 経路 | 対象 | 場所 |
 |---|---|---|
-| A. PropertyTypeCustomization | Instanced Object | クラス選択コンボの真横 |
-| B. GlobalRowExtension | InstancedStruct / TSubclassOf / TSoftClassPtr | 行右端ツールバー（ResetToDefault の隣） |
+| A. PropertyTypeCustomization | Instanced Object | クラス選択コンボの真横（設定でオンにしたときだけ。既定はオフ） |
+| B. GlobalRowExtension | すべて（A のボタンが付いた行を除く） | 行右端ツールバー（ResetToDefault の左隣） |
 | C. 行の右クリックメニュー | 上記すべて | `PropertyEditor.RowContextMenu` |
 
 ## 1. 共通コア: ジャンプ先の解決
@@ -100,7 +100,11 @@ else if (FSourceCodeNavigation::CanNavigateToStruct(ScriptStruct))    → C++ �
 
 ## 2. 経路 A: Instanced Object の「真横ボタン」
 
-当初は経路 B（右端ツールバー）だけで全型をカバーしていたが、「右奥すぎて見づらい」ため、Instanced Object は `IPropertyTypeCustomization` でクラス選択コンボの真横に移した。
+既定では、Instanced Object も含めて全型のボタンを経路 B（右端）に出す。型の種類でボタンの位置が変わると、縦の並びが揃わないため。右端が遠くて見づらい人向けに、`bShowInlineButton` をオンにすると、Instanced Object のボタンだけ `IPropertyTypeCustomization` でクラス選択コンボの真横に出る。
+
+このカスタマイズは、`EditDefaultsOnly` の子を隠す役目も持つ。Identifier が true を返すのは、**真横のボタンがオンか、隠すパッケージが 1 つ以上あるとき**。どちらでもなければ標準の行に手を付けない。隠すためだけに当たった行には真横のボタンを付けず、行の記録（`RegisterRow`）もしないので、右端のボタンが出る。
+
+真横のボタンを付けるときのヘッダー:
 
 ```cpp
 HeaderRow
@@ -184,6 +188,12 @@ Handle = PEM.GetGlobalRowExtensionDelegate().AddStatic(&HandleGlobalRowExtension
 - モーダルの窓の間はエディタの Tick が止まるので、閉じるまで広がらない
 - 値の変更通知（`SetOnPropertyValueChanged`）は使わない。登録がノードに足されていくので、行を作り直すたびに溜まる
 
+### ボタンは ResetToDefault の左に入れる
+
+ハンドラに渡る `OutButtons` には、ResetToDefault が先に入っている（`SDetailSingleItemRow.cpp`）。ツールバーは右寄せなので、末尾に足すと、ボタンのある行だけ ResetToDefault が左へずれ、縦の並びが揃わない。そこで先頭に挿入する。ResetToDefault は既定値の行でも空のアイコンで場所を取るので、これで全行が揃う。
+
+ただし、ツールバーは幅が足りないと後ろのボタンから切れる。既定の 22px のまま先頭に入れると、ResetToDefault のほうが隠れてしまう。**右カラムの最小幅が 2 個分（44px）に満たない View では、末尾に足す**。広げたあとは `ForceRefresh` で行が作り直されるので、左に移る。自動で広げる設定がオフの画面やモーダルの窓では、末尾のまま。
+
 ### その他の罠（調査で判明）
 
 - `Args.PropertyHandle` は null になりうる（カテゴリ行など）→ 早期 return 必須
@@ -222,7 +232,7 @@ Menu->AddDynamicSection("PropertyTypeNavigator",
 | `UPTNProjectSettings` | `Config/DefaultEditor.ini`（`defaultconfig`） | `HideDefaultsOnlyChildrenPackages` |
 
 - **配列をプロジェクト用に分けた理由**: 個人用の ini に配列の既定値を `+` で配ると、個人が消した要素が再起動で戻り得る。`defaultconfig` なら設定画面の変更が `DefaultEditor.ini` に直接入る
-- 真横のボタンは Identifier が false を返すことで切る。標準の行に戻るので、隠していた子も表示される
+- 真横のボタンのオンオフと、子を隠す設定は独立している。真横のボタンがオフでも子は隠れる
 - 変更されたら、次のティックで `NotifyCustomizationModuleChanged()` を呼び、開いている Details を作り直す。設定画面自身も Details なので、通知の中で直接は呼ばない。`RequestRefreshOfAllDetailsPanels()` は実験扱いの API で警告が出るので使わない
 
 ## 6. 文言と翻訳
@@ -242,12 +252,12 @@ UnrealEditor-Cmd.exe <Project>.uproject -run=GatherText -config=Plugins/Property
 | テスト | 見ること |
 |---|---|
 | `PropertyTypeNavigator.Rows` | 真横のボタンのオンとオフで、行の並びと見出しが同じ |
-| `PropertyTypeNavigator.Children` | 設定したパッケージの `EditDefaultsOnly` の子だけが隠れる |
+| `PropertyTypeNavigator.Children` | 設定したパッケージの `EditDefaultsOnly` の子だけが隠れる。真横のボタンがオフでも同じ |
 | `PropertyTypeNavigator.Menu` | すべての行を右クリックし、行自身の型へのジャンプだけが出る。配列の親やカテゴリには出ない |
 | `PropertyTypeNavigator.NoDuplicate` | ボタンが 1 行に 1 つ。配列の追加・並べ替え・削除のあとも同じ |
 | `PropertyTypeNavigator.TwoViews` | 同じオブジェクトを 2 つの Details で開いても混ざらない |
 | `PropertyTypeNavigator.Settings` | 設定の変更が、開いたままの Details に反映される |
-| `PropertyTypeNavigator.Width` | 見えるボタンが無ければ広がらず、見えたら 1 回だけ広がる |
+| `PropertyTypeNavigator.Width` | 見えるボタンが無ければ広がらず、見えたら 1 回だけ広がる。ボタンは、広がる前は ResetToDefault の右、広がったあとは左 |
 
 `Rows` と `Children` 以外は実際の窓を使うので、`-NullRHI` では一覧にも出ず、残りの 2 件だけで「全部成功」になる。右端のボタンを数えるときは、行の情報を集めておいて後から流す。マルチキャストのデリゲートは後から登録したものが先に呼ばれるため、観測用の登録からはプラグインのボタンが見えない。
 

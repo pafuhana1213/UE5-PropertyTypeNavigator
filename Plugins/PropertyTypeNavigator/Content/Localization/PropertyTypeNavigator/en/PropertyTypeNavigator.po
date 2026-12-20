@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PropertyTypeNavigator\n"
-"POT-Creation-Date: 2026-12-17 09:27\n"
-"PO-Revision-Date: 2026-12-17 09:27\n"
+"POT-Creation-Date: 2026-12-20 16:07\n"
+"PO-Revision-Date: 2026-12-20 16:07\n"
 "Language-Team: \n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
@@ -38,8 +38,8 @@ msgstr "Packages Whose Defaults-Only Children Are Hidden"
 #. SourceLocation:	/Script/PropertyTypeNavigator.PTNProjectSettings:HideDefaultsOnlyChildrenPackages [ArrayProperty ToolTip meta-data]
 #: /Script/PropertyTypeNavigator.PTNProjectSettings:HideDefaultsOnlyChildrenPackages [ArrayProperty ToolTip meta-data]
 msgctxt "UObjectToolTips,PTNProjectSettings:HideDefaultsOnlyChildrenPackages"
-msgid "Inside rows that have the inline button, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."
-msgstr "Inside rows that have the inline button, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."
+msgid "Inside instanced object rows, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."
+msgstr "Inside instanced object rows, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."
 
 #. Key:	PTNSettings
 #. SourceLocation:	/Script/PropertyTypeNavigator.PTNSettings [Class DisplayName meta-data]
@@ -108,8 +108,8 @@ msgstr "Show Inline Button"
 #. SourceLocation:	/Script/PropertyTypeNavigator.PTNSettings:bShowInlineButton [BoolProperty ToolTip meta-data]
 #: /Script/PropertyTypeNavigator.PTNSettings:bShowInlineButton [BoolProperty ToolTip meta-data]
 msgctxt "UObjectToolTips,PTNSettings:bShowInlineButton"
-msgid "Show the navigation button beside the value of an instanced object. When disabled, use the standard row and its right-side button."
-msgstr "Show the navigation button beside the value of an instanced object. When disabled, use the standard row and its right-side button."
+msgid "Show the navigation button of instanced objects beside the value instead of at the right edge of the row."
+msgstr "Show the navigation button of instanced objects beside the value instead of at the right edge of the row."
 
 #. Key:	PTNSettings:bShowRowButton
 #. SourceLocation:	/Script/PropertyTypeNavigator.PTNSettings:bShowRowButton [BoolProperty DisplayName meta-data]
@@ -140,15 +140,15 @@ msgid "{0}\nOpen the source in the external editor"
 msgstr "{0}\nOpen the source in the external editor"
 
 #. Key:	ButtonLabel
-#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowExtension.cpp(67)
-#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowExtension.cpp(67)
+#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowExtension.cpp(81)
+#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowExtension.cpp(81)
 msgctxt "PropertyTypeNavigator,ButtonLabel"
 msgid "Go to Type Definition"
 msgstr "Go to Type Definition"
 
 #. Key:	JumpToTypeDefinitionMenuLabel
-#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowMenu.cpp(33)
-#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowMenu.cpp(33)
+#. SourceLocation:	Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowMenu.cpp(47)
+#: Plugins/PropertyTypeNavigator/Source/PropertyTypeNavigator/Private/PTNRowMenu.cpp(47)
 msgctxt "PropertyTypeNavigator,JumpToTypeDefinitionMenuLabel"
 msgid "Go to Definition of {0}"
 msgstr "Go to Definition of {0}"

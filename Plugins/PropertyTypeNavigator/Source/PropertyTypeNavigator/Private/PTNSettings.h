@@ -13,8 +13,8 @@ class UPTNSettings : public UDeveloperSettings
 public:
 	virtual FName GetCategoryName() const override { return TEXT("Plugins"); }
 
-	UPROPERTY(EditAnywhere, config, Category="General", meta=(DisplayName="Show Inline Button", ToolTip="Show the navigation button beside the value of an instanced object. When disabled, use the standard row and its right-side button."))
-	bool bShowInlineButton = true;
+	UPROPERTY(EditAnywhere, config, Category="General", meta=(DisplayName="Show Inline Button", ToolTip="Show the navigation button of instanced objects beside the value instead of at the right edge of the row."))
+	bool bShowInlineButton = false;
 
 	UPROPERTY(EditAnywhere, config, Category="General", meta=(DisplayName="Show Row Button", ToolTip="Show the navigation button at the right edge of supported property rows."))
 	bool bShowRowButton = true;
@@ -37,6 +37,6 @@ class UPTNProjectSettings : public UDeveloperSettings
 public:
 	virtual FName GetCategoryName() const override { return TEXT("Plugins"); }
 
-	UPROPERTY(EditAnywhere, config, Category="General", meta=(DisplayName="Packages Whose Defaults-Only Children Are Hidden", ToolTip="Inside rows that have the inline button, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."))
+	UPROPERTY(EditAnywhere, config, Category="General", meta=(DisplayName="Packages Whose Defaults-Only Children Are Hidden", ToolTip="Inside instanced object rows, hide the children that cannot be edited on instances (EditDefaultsOnly) and are declared by classes in these packages, for example /Script/MyModule. Variables added in Blueprint subclasses are included unless they are Instance Editable. The children are also hidden in class defaults and data assets."))
 	TArray<FName> HideDefaultsOnlyChildrenPackages;
 };

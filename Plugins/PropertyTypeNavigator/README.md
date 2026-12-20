@@ -19,11 +19,11 @@ For example, the button of `Main Action` above selects its Blueprint:
 
 ## Supported properties
 
-| Property | Button position |
-|---|---|
-| Instanced objects, `UPROPERTY(Instanced)`, including array elements | Next to the class picker |
-| `FInstancedStruct` / `TInstancedStruct<T>` | Right end of the row |
-| `TSubclassOf<T>` / `TSoftClassPtr<T>` | Right end of the row |
+- Instanced objects, `UPROPERTY(Instanced)`, including array elements
+- `FInstancedStruct` / `TInstancedStruct<T>`
+- `TSubclassOf<T>` / `TSoftClassPtr<T>`
+
+The button is at the right end of the row, to the left of Reset to Default.
 
 When there is something to jump to, the right-click menu of the row also has a **Go to Definition of ...** entry.
 
@@ -49,7 +49,7 @@ The button is hidden when the value is None, or when several objects are selecte
 
 | Setting | Default | Description |
 |---|---|---|
-| Show Inline Button | On | Button next to the class picker. When off, instanced object rows go back to the standard layout and use the row button instead. |
+| Show Inline Button | Off | Show the button of instanced objects next to the class picker instead of at the right end of the row. |
 | Show Row Button | On | Button at the right end of the row. |
 | Show Context Menu | On | Entry in the right-click menu. |
 | Include Class References | On | Also support `TSubclassOf` and `TSoftClassPtr`. |
@@ -61,7 +61,7 @@ The button is hidden when the value is None, or when several objects are selecte
 
 | Setting | Default | Description |
 |---|---|---|
-| Packages Whose Defaults-Only Children Are Hidden | Empty | Inside rows that have the inline button, hide the `EditDefaultsOnly` children declared by classes in these packages, for example `/Script/MyModule`. |
+| Packages Whose Defaults-Only Children Are Hidden | Empty | Inside instanced object rows, hide the `EditDefaultsOnly` children declared by classes in these packages, for example `/Script/MyModule`. |
 
 In this example, `Designer Note` is an `EditDefaultsOnly` property of a class in `/Script/PTNSample`:
 
@@ -73,14 +73,14 @@ Notes on the project setting:
 
 - Variables added in Blueprint subclasses of those classes are hidden too, unless they are Instance Editable.
 - The children are also hidden when you edit class defaults or data assets. Edit them in the defaults of the class that declares them.
-- It has no effect while Show Inline Button is off.
 
 Details panels that are already open follow a change of settings. Other views of the same properties, such as struct editors, follow when you reopen them, and so do changes made with Reset to Defaults.
 
 ## Limitations
 
-- If another plugin or your project registers its own property type customization for a class, that customization is used, and the button appears at the right end of the row instead.
+- If another plugin or your project registers its own property type customization for a class, that customization is used. The button stays at the right end of the row even with Show Inline Button on, and the project setting has no effect on those rows.
 - Rows that replace the Reset to Default area with custom content cannot show the row button. The right-click menu still works.
+- While the right column is still at its default width, the button comes after Reset to Default and may be cut off.
 - In modal windows, the right column is not widened automatically. Drag the column border or use the right-click menu.
 
 ## Tests

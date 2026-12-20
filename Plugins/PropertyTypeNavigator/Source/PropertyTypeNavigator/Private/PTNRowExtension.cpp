@@ -16,7 +16,18 @@ namespace UE::PTN
 {
 namespace
 {
+// Width of one button in the right column, the same as the default of FDetailsViewArgs::RightColumnMinWidth.
+constexpr float RowButtonWidth = 22.f;
+
 TArray<TWeakPtr<IDetailsView>> WidenedViews;
+
+// When the toolbar does not fit in the column, the buttons at its end are cut off first.
+bool HasRoomBeforeResetToDefault(const TWeakPtr<IDetailTreeNode>& WeakOwnerTreeNode)
+{
+	TSharedPtr<IDetailTreeNode> OwnerTreeNode = WeakOwnerTreeNode.Pin();
+	TSharedPtr<IDetailsView> View = OwnerTreeNode.IsValid() ? OwnerTreeNode->GetNodeDetailsViewSharedPtr() : nullptr;
+	return View.IsValid() && View->GetRightColumnMinWidth() >= RowButtonWidth * 2.f;
+}
 
 // The default right column only has room for Reset to Default, so widen it once per view when a button becomes visible.
 // This runs inside Slate's layout pass: only record the view here and change the width on the next tick.
@@ -34,7 +45,7 @@ void ReserveWidening(const TWeakPtr<IDetailTreeNode>& WeakOwnerTreeNode)
 	{
 		if (TSharedPtr<IDetailsView> CurrentView = WeakView.Pin())
 		{
-			CurrentView->SetRightColumnMinWidth(CurrentView->GetRightColumnMinWidth() + 22.f);
+			CurrentView->SetRightColumnMinWidth(CurrentView->GetRightColumnMinWidth() + RowButtonWidth);
 			CurrentView->ForceRefresh();
 		}
 	}));
@@ -45,7 +56,10 @@ void HandleGlobalRowExtension(const FOnGenerateGlobalRowExtensionArgs& Args, TAr
 	TSharedPtr<IPropertyHandle> Handle = Args.PropertyHandle;
 	if (!GetDefault<UPTNSettings>()->bShowRowButton || !IsValidHandle(Handle)
 		|| !IsSupportedProperty(Handle->GetProperty()) || HasInlineButtonForRow(Handle)) { return; }
-	FPropertyRowExtensionButton& Button = OutButtons.AddDefaulted_GetRef();
+	// The array already holds Reset to Default. Going before it keeps Reset to Default aligned with the rows that have no button.
+	// In a column that is still narrow, go after it so that Reset to Default is not the one cut off.
+	const int32 Index = HasRoomBeforeResetToDefault(Args.OwnerTreeNode) ? 0 : OutButtons.Num();
+	FPropertyRowExtensionButton& Button = OutButtons.InsertDefaulted_GetRef(Index);
 	Button.Icon = TAttribute<FSlateIcon>::CreateLambda([Handle]() { return ResolveTarget(Handle).IsAssetTarget() ? GetAssetIcon() : GetSourceIcon(); });
 	Button.Label = GetRowButtonLabel();
 	Button.ToolTip = TAttribute<FText>::CreateLambda([Handle]() { return GetTargetTooltipText(Handle); });
